@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T19:57:37.622193Z",
+  "updatedAt": "2026-12-07T20:25:28.771259Z",
   "rows": [
     {
       "id": "i8a",
@@ -16,10 +16,10 @@
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-07T19:57:29.322499Z",
+      "checkedAt": "2026-12-07T20:25:09.300558Z",
       "route": "Noida",
       "status": "available",
-      "lastAttemptAt": "2026-12-07T19:57:29.322499Z"
+      "lastAttemptAt": "2026-12-07T20:25:09.300558Z"
     },
     {
       "id": "i8b",
@@ -37,10 +37,10 @@
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-07T19:57:37.107040Z",
+      "checkedAt": "2026-12-07T20:25:18.139152Z",
       "route": "Noida",
       "status": "available",
-      "lastAttemptAt": "2026-12-07T19:57:37.107040Z"
+      "lastAttemptAt": "2026-12-07T20:25:18.139152Z"
     },
     {
       "id": "f8a",
@@ -63,10 +63,10 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T19:57:06.119037Z",
+      "checkedAt": "2026-12-07T20:25:28.111153Z",
       "route": "Delhi",
       "status": "available",
-      "lastAttemptAt": "2026-12-07T19:57:06.119037Z"
+      "lastAttemptAt": "2026-12-07T20:25:28.111153Z"
     },
     {
       "id": "f8b",
@@ -78,21 +78,15 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1589,
+      "price": 1504,
       "count": 7,
       "seats": [
-        "2E",
-        "5E",
-        "6E",
-        "3F",
-        "4F",
-        "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T19:57:19.175892Z",
+      "checkedAt": "2026-12-07T20:25:02.110757Z",
       "route": "Delhi",
       "status": "available",
-      "lastAttemptAt": "2026-12-07T19:57:19.175892Z"
+      "lastAttemptAt": "2026-12-07T20:25:02.110757Z"
     }
   ],
   "note": "4 verified Paytm seat maps saved; 0 failed checks. 4 future services; 7 departed archived. Unverified fares are retained as last known, not current.",
@@ -234,5 +228,5 @@
       "archivedAt": "2026-12-07T18:51:36.699915Z"
     }
   ],
-  "lastRunAt": "2026-12-07T19:57:37.219276Z"
+  "lastRunAt": "2026-12-07T20:25:28.263312Z"
 }
