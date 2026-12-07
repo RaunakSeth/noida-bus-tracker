@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:19:46.566174Z",
+  "updatedAt": "2026-12-07T14:28:01.172975Z",
   "rows": [
     {
       "id": "i7a",
@@ -32,7 +32,7 @@
       "seats": [
         "5UC"
       ],
-      "checkedAt": "2026-12-07T14:18:52.556721Z",
+      "checkedAt": "2026-12-07T14:27:16.520273Z",
       "route": "Noida"
     },
     {
@@ -50,7 +50,7 @@
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-07T14:19:37.490895Z",
+      "checkedAt": "2026-12-07T14:27:53.756074Z",
       "route": "Noida"
     },
     {
@@ -69,7 +69,7 @@
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-07T14:19:46.083212Z",
+      "checkedAt": "2026-12-07T14:28:00.465839Z",
       "route": "Noida"
     },
     {
@@ -82,7 +82,7 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1693,
+      "price": 1731,
       "count": 7,
       "seats": [
         "2E",
@@ -93,7 +93,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T14:19:16.653442Z",
+      "checkedAt": "2026-12-07T14:27:37.224257Z",
       "route": "Delhi"
     },
     {
@@ -107,20 +107,19 @@
       "distance": "~2–3 km",
       "rank": 1,
       "price": 1731,
-      "count": 10,
+      "count": 9,
       "seats": [
         "1E",
         "2E",
         "5E",
         "6E",
         "1F",
-        "2F",
         "3F",
         "4F",
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T14:19:30.034287Z",
+      "checkedAt": "2026-12-07T14:27:46.805517Z",
       "route": "Delhi"
     },
     {
@@ -136,7 +135,7 @@
       "price": null,
       "count": 0,
       "seats": [],
-      "checkedAt": "2026-12-07T14:19:04.277819Z",
+      "checkedAt": "2026-12-07T14:27:26.705247Z",
       "route": "Delhi"
     },
     {
@@ -155,7 +154,7 @@
       "seats": [
         "1F"
       ],
-      "checkedAt": "2026-12-07T14:17:54.194668Z"
+      "checkedAt": "2026-12-07T14:26:03.688898Z"
     },
     {
       "id": "f7b",
@@ -171,7 +170,7 @@
       "price": null,
       "count": 0,
       "seats": [],
-      "checkedAt": "2026-12-07T14:18:03.827053Z"
+      "checkedAt": "2026-12-07T14:26:11.217243Z"
     },
     {
       "id": "f7c",
@@ -202,13 +201,13 @@
       "distance": "~2–3 km",
       "rank": 1,
       "route": "Delhi",
-      "price": 1599,
-      "count": 4,
+      "price": 1841,
+      "count": 1,
       "seats": [
-        "5F"
+        "4F"
       ],
-      "checkedAt": "2026-12-07T14:17:44.141740Z"
+      "checkedAt": "2026-12-07T14:25:56.037411Z"
     }
   ],
-  "note": "10 verified Paytm seat maps saved; 1 errors. Unverified observations retained."
+  "note": "9 verified Paytm seat maps saved; 2 errors. Unverified observations retained."
 }
