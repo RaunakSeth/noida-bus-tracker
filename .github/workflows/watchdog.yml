@@ -1,0 +1,37 @@
+name: Snapshot freshness watchdog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "34 * 7,8 12 *"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check actual seat observation timestamps
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from datetime import datetime, timezone, timedelta
+          from zoneinfo import ZoneInfo
+          now=datetime.now(timezone.utc)
+          expected=now.replace(minute=24,second=0,microsecond=0)
+          if expected>now:
+              expected-=timedelta(hours=1)
+          data=json.load(open("snapshot.json"))
+          stale=[]
+          for row in data["rows"]:
+              dep=datetime.fromisoformat(row["day"]+"T"+row["departure"]).replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+              if dep<=now: continue
+              checked=datetime.fromisoformat(row["checkedAt"].replace("Z","+00:00"))
+              if checked<expected:
+                  stale.append(f"{row['id']} {row['operator']} {row['day']} {row['departure']} last={checked.isoformat()}")
+          if stale:
+              print("::error::Bus snapshot incomplete or stale since "+expected.isoformat())
+              print("\n".join(stale))
+              sys.exit(1)
+          print("All relevant observations fresh; or no future departures remain.")
+          PY
