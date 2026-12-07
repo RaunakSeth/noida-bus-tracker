@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:28:01.172975Z",
+  "updatedAt": "2026-12-07T17:20:10.415254Z",
   "rows": [
     {
       "id": "i7a",
@@ -45,12 +45,12 @@
       "drop": "Pathway School · Sector 100",
       "distance": "~3–5 km",
       "rank": 2,
-      "price": 1229,
+      "price": 1339,
       "count": 10,
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-07T14:27:53.756074Z",
+      "checkedAt": "2026-12-07T17:20:04.619529Z",
       "route": "Noida"
     },
     {
@@ -63,13 +63,13 @@
       "drop": "Pathway School · Sector 100",
       "distance": "~3–5 km",
       "rank": 2,
-      "price": 1509,
-      "count": 10,
+      "price": 1719,
+      "count": 8,
       "seats": [
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-07T14:28:00.465839Z",
+      "checkedAt": "2026-12-07T17:20:09.991565Z",
       "route": "Noida"
     },
     {
@@ -82,7 +82,7 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1731,
+      "price": 1693,
       "count": 7,
       "seats": [
         "2E",
@@ -93,7 +93,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T14:27:37.224257Z",
+      "checkedAt": "2026-12-07T17:19:45.521381Z",
       "route": "Delhi"
     },
     {
@@ -106,20 +106,18 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1731,
-      "count": 9,
+      "price": 1655,
+      "count": 7,
       "seats": [
-        "1E",
         "2E",
         "5E",
         "6E",
-        "1F",
         "3F",
         "4F",
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T14:27:46.805517Z",
+      "checkedAt": "2026-12-07T17:19:54.750601Z",
       "route": "Delhi"
     },
     {
@@ -135,7 +133,7 @@
       "price": null,
       "count": 0,
       "seats": [],
-      "checkedAt": "2026-12-07T14:27:26.705247Z",
+      "checkedAt": "2026-12-07T17:19:36.282639Z",
       "route": "Delhi"
     },
     {
@@ -209,5 +207,5 @@
       "checkedAt": "2026-12-07T14:25:56.037411Z"
     }
   ],
-  "note": "9 verified Paytm seat maps saved; 2 errors. Unverified observations retained."
+  "note": "5 verified Paytm seat maps saved; 2 errors. Unverified observations retained."
 }
