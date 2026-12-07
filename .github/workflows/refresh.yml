@@ -18,7 +18,7 @@ concurrency:
 jobs:
   observe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,6 +55,21 @@ jobs:
           path: bus_snapshot.json
           if-no-files-found: warn
           retention-days: 2
+      - name: Summarize verified and unverified seat maps
+        if: ${{ always() && hashFiles('bus_snapshot.json') != '' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          batch = json.loads(Path("bus_snapshot.json").read_text())
+          rows, errors = batch["rows"], batch["errors"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              print(f"## Paytm refresh: {len(rows)} verified, {len(errors)} unverified", file=f)
+              for row in rows:
+                  print(f"- {row['id']}: {row['count']} eligible berths; fare {row['price']}", file=f)
+              for error in errors:
+                  print(f"- {error['id']}: {error.get('stage', 'unknown stage')} — {error['error']} (previous observation retained)", file=f)
+          PY
       - name: Report incomplete refresh
         if: steps.scrape.outcome == 'failure'
         run: exit 1
