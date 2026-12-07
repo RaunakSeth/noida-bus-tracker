@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:20:10.415254Z",
+  "updatedAt": "2026-12-07T17:26:45.384986Z",
   "rows": [
     {
       "id": "i7a",
@@ -50,7 +50,7 @@
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-07T17:20:04.619529Z",
+      "checkedAt": "2026-12-07T17:25:36.561816Z",
       "route": "Noida"
     },
     {
@@ -69,7 +69,7 @@
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-07T17:20:09.991565Z",
+      "checkedAt": "2026-12-07T17:25:45.395119Z",
       "route": "Noida"
     },
     {
@@ -93,7 +93,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T17:19:45.521381Z",
+      "checkedAt": "2026-12-07T17:25:13.489902Z",
       "route": "Delhi"
     },
     {
@@ -106,7 +106,7 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1655,
+      "price": 1589,
       "count": 7,
       "seats": [
         "2E",
@@ -117,7 +117,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T17:19:54.750601Z",
+      "checkedAt": "2026-12-07T17:25:26.262820Z",
       "route": "Delhi"
     },
     {
@@ -133,7 +133,7 @@
       "price": null,
       "count": 0,
       "seats": [],
-      "checkedAt": "2026-12-07T17:19:36.282639Z",
+      "checkedAt": "2026-12-07T17:25:02.077719Z",
       "route": "Delhi"
     },
     {
