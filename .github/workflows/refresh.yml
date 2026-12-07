@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - ".github/workflows/refresh.yml"
+      - "bus_berth_watch.py"
+      - "merge_snapshot.py"
   schedule:
     - cron: "24 * 7,8 12 *"
 
@@ -34,7 +36,7 @@ jobs:
         id: scrape
         continue-on-error: true
         run: |
-          python bus_berth_watch.py --chrome "$(command -v google-chrome)" --driver "$(command -v chromedriver)"
+          python bus_berth_watch.py --catalog snapshot.json --chrome "$(command -v google-chrome)" --driver "$(command -v chromedriver)"
       - name: Merge and publish verified observations
         if: ${{ always() && hashFiles('bus_snapshot.json') != '' }}
         run: |
