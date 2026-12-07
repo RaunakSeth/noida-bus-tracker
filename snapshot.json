@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T10:59:34.211Z",
+  "updatedAt": "2026-12-07T11:02:13.349711Z",
   "rows": [
     {
       "id": "i7a",
@@ -16,7 +16,7 @@
       "seats": [
         "4UB"
       ],
-      "checkedAt": "2026-12-07T10:57:59.199153Z",
+      "checkedAt": "2026-12-07T11:01:15.477769Z",
       "route": "Noida"
     },
     {
@@ -35,7 +35,7 @@
         "1UB",
         "5UC"
       ],
-      "checkedAt": "2026-12-07T10:58:06.548966Z",
+      "checkedAt": "2026-12-07T11:01:23.944266Z",
       "route": "Noida"
     },
     {
@@ -53,7 +53,7 @@
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-07T10:58:53.104021Z",
+      "checkedAt": "2026-12-07T11:02:06.383548Z",
       "route": "Noida"
     },
     {
@@ -67,12 +67,12 @@
       "distance": "~3–5 km",
       "rank": 2,
       "price": 1639,
-      "count": 11,
+      "count": 10,
       "seats": [
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-07T10:59:00.561876Z",
+      "checkedAt": "2026-12-07T11:02:12.955659Z",
       "route": "Noida"
     },
     {
@@ -98,7 +98,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T10:58:32.160927Z",
+      "checkedAt": "2026-12-07T11:01:44.668754Z",
       "route": "Delhi"
     },
     {
@@ -125,7 +125,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T10:58:45.373930Z",
+      "checkedAt": "2026-12-07T11:01:56.936175Z",
       "route": "Delhi"
     },
     {
@@ -145,7 +145,7 @@
         "6E",
         "6F"
       ],
-      "checkedAt": "2026-12-07T10:58:19.593842Z",
+      "checkedAt": "2026-12-07T11:01:34.214433Z",
       "route": "Delhi"
     },
     {
@@ -164,7 +164,7 @@
       "seats": [
         "1F"
       ],
-      "checkedAt": "2026-12-07T10:57:28.143565Z"
+      "checkedAt": "2026-12-07T11:00:51.062269Z"
     },
     {
       "id": "f7b",
@@ -180,7 +180,7 @@
       "price": null,
       "count": 0,
       "seats": [],
-      "checkedAt": "2026-12-07T10:57:40.101496Z"
+      "checkedAt": "2026-12-07T11:00:59.844084Z"
     },
     {
       "id": "f7c",
@@ -198,7 +198,7 @@
       "seats": [
         "6F"
       ],
-      "checkedAt": "2026-12-07T10:57:50.431981Z"
+      "checkedAt": "2026-12-07T11:01:08.159991Z"
     },
     {
       "id": "f7d",
@@ -211,13 +211,16 @@
       "distance": "~2–3 km",
       "rank": 1,
       "route": "Delhi",
-      "price": 2037,
+      "price": 1979,
       "count": 4,
       "seats": [
+        "4E",
+        "5E",
+        "4F",
         "5F"
       ],
-      "checkedAt": "2026-12-07T10:57:16.899449Z"
+      "checkedAt": "2026-12-07T11:00:41.922086Z"
     }
   ],
-  "note": "11 live observations from the first GitHub Actions runner test; all seat maps verified. Closing screen failed after extraction, not data retrieval."
+  "note": "11 verified Paytm seat maps saved; 0 errors. Unverified observations retained."
 }
