@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:26:45.384986Z",
+  "updatedAt": "2026-12-07T17:54:35.378024Z",
   "rows": [
     {
       "id": "i7a",
@@ -45,12 +45,12 @@
       "drop": "Pathway School · Sector 100",
       "distance": "~3–5 km",
       "rank": 2,
-      "price": 1339,
+      "price": 1299,
       "count": 10,
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-07T17:25:36.561816Z",
+      "checkedAt": "2026-12-07T17:52:58.661162Z",
       "route": "Noida"
     },
     {
@@ -69,7 +69,7 @@
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-07T17:25:45.395119Z",
+      "checkedAt": "2026-12-07T17:53:05.381531Z",
       "route": "Noida"
     },
     {
@@ -82,18 +82,16 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1693,
-      "count": 7,
+      "price": 1770,
+      "count": 5,
       "seats": [
-        "2E",
         "3E",
         "5E",
         "6E",
-        "2F",
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T17:25:13.489902Z",
+      "checkedAt": "2026-12-07T17:52:37.145208Z",
       "route": "Delhi"
     },
     {
@@ -106,7 +104,7 @@
       "drop": "Sector 18 · UNIQLO, Mall of India",
       "distance": "~2–3 km",
       "rank": 1,
-      "price": 1589,
+      "price": 1655,
       "count": 7,
       "seats": [
         "2E",
@@ -117,7 +115,7 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-07T17:25:26.262820Z",
+      "checkedAt": "2026-12-07T17:52:48.063219Z",
       "route": "Delhi"
     },
     {
@@ -207,5 +205,5 @@
       "checkedAt": "2026-12-07T14:25:56.037411Z"
     }
   ],
-  "note": "5 verified Paytm seat maps saved; 2 errors. Unverified observations retained."
+  "note": "4 verified Paytm seat maps saved; 3 errors. Unverified observations retained."
 }
