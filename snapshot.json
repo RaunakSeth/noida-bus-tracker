@@ -1,0 +1,226 @@
+{
+  "updatedAt": "2026-12-07T10:43:47.574Z",
+  "rows": [
+    {
+      "id": "i7a",
+      "operator": "IntrCity",
+      "day": "2026-12-07",
+      "departure": "22:25",
+      "arrival": "05:20",
+      "rating": 4.4,
+      "drop": "Pathway School · Sector 100",
+      "distance": "~3–5 km",
+      "rank": 2,
+      "price": 2069,
+      "count": 1,
+      "seats": [
+        "4UB"
+      ],
+      "checkedAt": "2026-12-07T10:42:56.542Z",
+      "route": "Noida"
+    },
+    {
+      "id": "i7b",
+      "operator": "IntrCity",
+      "day": "2026-12-07",
+      "departure": "23:25",
+      "arrival": "06:20",
+      "rating": 4.6,
+      "drop": "Pathway School · Sector 100",
+      "distance": "~3–5 km",
+      "rank": 2,
+      "price": 1929,
+      "count": 4,
+      "seats": [
+        "1UB",
+        "5UC"
+      ],
+      "checkedAt": "2026-12-07T10:43:00.411Z",
+      "route": "Noida"
+    },
+    {
+      "id": "i8a",
+      "operator": "IntrCity",
+      "day": "2026-12-08",
+      "departure": "22:25",
+      "arrival": "05:20",
+      "rating": 4.4,
+      "drop": "Pathway School · Sector 100",
+      "distance": "~3–5 km",
+      "rank": 2,
+      "price": 1339,
+      "count": 10,
+      "seats": [
+        "6UC"
+      ],
+      "checkedAt": "2026-12-07T10:43:16.983Z",
+      "route": "Noida"
+    },
+    {
+      "id": "i8b",
+      "operator": "IntrCity",
+      "day": "2026-12-08",
+      "departure": "23:25",
+      "arrival": "06:20",
+      "rating": 4.6,
+      "drop": "Pathway School · Sector 100",
+      "distance": "~3–5 km",
+      "rank": 2,
+      "price": 1639,
+      "count": 11,
+      "seats": [
+        "1LB",
+        "1LC"
+      ],
+      "checkedAt": "2026-12-07T10:43:24.342Z",
+      "route": "Noida"
+    },
+    {
+      "id": "f8a",
+      "operator": "FlixBus",
+      "day": "2026-12-08",
+      "departure": "21:30",
+      "arrival": "05:55",
+      "rating": 4.2,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "price": 1484,
+      "count": 9,
+      "seats": [
+        "2E",
+        "3E",
+        "4E",
+        "5E",
+        "6E",
+        "2F",
+        "4F",
+        "5F",
+        "6F"
+      ],
+      "checkedAt": "2026-12-07T10:42:16.642Z",
+      "route": "Delhi"
+    },
+    {
+      "id": "f8b",
+      "operator": "FlixBus",
+      "day": "2026-12-08",
+      "departure": "22:30",
+      "arrival": "06:35",
+      "rating": 4.3,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "price": 1550,
+      "count": 10,
+      "seats": [
+        "1E",
+        "2E",
+        "5E",
+        "6E",
+        "1F",
+        "2F",
+        "3F",
+        "4F",
+        "5F",
+        "6F"
+      ],
+      "checkedAt": "2026-12-07T10:42:24.307Z",
+      "route": "Delhi"
+    },
+    {
+      "id": "f8c",
+      "operator": "FlixBus",
+      "day": "2026-12-08",
+      "departure": "00:10",
+      "arrival": "08:20",
+      "rating": 4,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "price": 3589,
+      "count": 3,
+      "seats": [
+        "5E",
+        "6E",
+        "6F"
+      ],
+      "checkedAt": "2026-12-07T10:42:36.264Z",
+      "route": "Delhi"
+    },
+    {
+      "id": "f7a",
+      "operator": "FlixBus",
+      "day": "2026-12-07",
+      "departure": "21:30",
+      "arrival": "05:55",
+      "rating": 4.2,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "route": "Delhi",
+      "price": 1504,
+      "count": 3,
+      "seats": [
+        "6E"
+      ],
+      "checkedAt": "2026-12-07T10:41:34.073Z"
+    },
+    {
+      "id": "f7b",
+      "operator": "FlixBus",
+      "day": "2026-12-07",
+      "departure": "22:30",
+      "arrival": "06:35",
+      "rating": 4.3,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "route": "Delhi",
+      "price": null,
+      "count": 0,
+      "seats": [],
+      "checkedAt": "2026-12-07T10:41:41.314Z"
+    },
+    {
+      "id": "f7c",
+      "operator": "FlixBus",
+      "day": "2026-12-07",
+      "departure": "23:35",
+      "arrival": "08:20",
+      "rating": 4,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "route": "Delhi",
+      "price": 2847,
+      "count": 3,
+      "seats": [
+        "6F"
+      ],
+      "checkedAt": "2026-12-07T10:41:49.598Z"
+    },
+    {
+      "id": "f7d",
+      "operator": "FlixBus",
+      "day": "2026-12-07",
+      "departure": "21:00",
+      "arrival": "05:20",
+      "rating": 4.2,
+      "drop": "Sector 18 · UNIQLO, Mall of India",
+      "distance": "~2–3 km",
+      "rank": 1,
+      "route": "Delhi",
+      "price": 1979,
+      "count": 4,
+      "seats": [
+        "4E",
+        "5E",
+        "4F",
+        "5F"
+      ],
+      "checkedAt": "2026-12-07T10:41:56.883Z"
+    }
+  ],
+  "note": "All 11 existing services rechecked on fresh Paytm seat maps, 16:11–16:13 IST. No eligible shared sleepers on f7b."
+}
