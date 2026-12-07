@@ -68,7 +68,7 @@ def run(args):
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
     from selenium.webdriver.chrome.service import Service
-    from selenium.common.exceptions import StaleElementReferenceException
+    from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
     options = webdriver.ChromeOptions()
     if not args.headed:
         options.add_argument("--headless=new")
@@ -80,11 +80,15 @@ def run(args):
     rows, errors = [], []
     payload = {"rows": rows, "errors": errors, "startedAt": utc_now()}
     route = None
+    pending = [(service, 1) for service in sorted(SERVICES, key=lambda x: (x[1], x[2], x[4]))]
     try:
-        for sid, day, dest, op, dep in sorted(SERVICES, key=lambda x: (x[1], x[2], x[4])):
+        while pending:
+            service, attempt = pending.pop(0)
+            sid, day, dest, op, dep = service
             departure = datetime.fromisoformat(day+"T"+dep).replace(tzinfo=IST)
             if departure <= datetime.now(IST):
                 continue
+            stage = "load listing"
             try:
                 key = (day, dest)
                 if route != key:
@@ -98,19 +102,23 @@ def run(args):
                         if op in lines and display in lines:
                             matches.append(card)
                     return matches[0] if len(matches) == 1 else False
+                stage = "locate exact service card"
                 card = wait.until(find_card)
+                stage = "open seat map"
                 card.find_element(By.XPATH, ".//*[normalize-space(.)='Select Seat' and not(*)]").click()
                 seat_tabs = driver.find_elements(By.CSS_SELECTOR, '[role="tab"]')
                 for tab in seat_tabs:
                     if tab.text.strip().lower() == "select seat" and tab.get_attribute("aria-selected") != "true":
                         tab.click()
                         break
+                stage = "read sleeper legend"
                 legend = wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, 'img[alt="Normal available sleeper"]'))
                 assets = [x.get_attribute("src") for x in legend]
                 assets += [x.get_attribute("src") for x in driver.find_elements(By.CSS_SELECTOR, 'img[alt="Men Passenger available sleeper"]')]
                 # Require a complete real seat map, including unavailable seats.
                 # No matching eligible berths is a legitimate zero only when the
                 # expected shared positions are actually present in the map.
+                stage = "read actual seat positions"
                 elements = wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[role="checkbox"][aria-label^="Seat "], input[type="checkbox"][aria-label^="Seat "]'))
                 entries = []
                 for e in elements:
@@ -122,14 +130,27 @@ def run(args):
                 if not any(m and PATTERNS[op].fullmatch(m[1]) for m in all_ids):
                     raise ValueError("Expected shared-sleeper layout not found; refusing to write")
                 result = parse_map(op, entries, assets)
+                if departure <= datetime.now(IST):
+                    route = None
+                    continue
                 rows.append(dict(id=sid, checkedAt=utc_now(), **result))
                 atomic_save(args.output, payload)
                 print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
                 # Start the next service from a clean listing; closing the drawer is unnecessary.
                 route = None
             except Exception as exc:
-                errors.append({"id":sid,"error":type(exc).__name__ + ": " + str(exc).splitlines()[0][:250]})
                 route = None  # next service starts a new normal page navigation
+                if departure <= datetime.now(IST):
+                    print(f"{sid}: departed during check; skipped", flush=True)
+                    continue
+                diagnostic = {"id": sid, "attempt": attempt, "stage": stage,
+                              "error": type(exc).__name__ + ": " + str(exc).splitlines()[0][:250]}
+                print(json.dumps(diagnostic, ensure_ascii=False), flush=True)
+                if isinstance(exc, TimeoutException) and attempt == 1:
+                    # One retry at the end, without blocking other services.
+                    pending.append((service, 2))
+                    continue
+                errors.append(diagnostic)
                 atomic_save(args.output, payload)
     finally:
         driver.quit()
