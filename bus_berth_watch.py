@@ -17,19 +17,6 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Asia/Kolkata")
-SERVICES = [
-    ("i7a", "2026-12-07", "Noida", "IntrCity SmartBus", "22:25"),
-    ("i7b", "2026-12-07", "Noida", "IntrCity SmartBus", "23:25"),
-    ("i8a", "2026-12-08", "Noida", "IntrCity SmartBus", "22:25"),
-    ("i8b", "2026-12-08", "Noida", "IntrCity SmartBus", "23:25"),
-    ("f7a", "2026-12-07", "Delhi", "FlixBus", "21:30"),
-    ("f7b", "2026-12-07", "Delhi", "FlixBus", "22:30"),
-    ("f7c", "2026-12-07", "Delhi", "FlixBus", "23:35"),
-    ("f7d", "2026-12-07", "Delhi", "FlixBus", "21:00"),
-    ("f8a", "2026-12-08", "Delhi", "FlixBus", "21:30"),
-    ("f8b", "2026-12-08", "Delhi", "FlixBus", "22:30"),
-    ("f8c", "2026-12-08", "Delhi", "FlixBus", "00:10"),
-]
 LABEL = re.compile(r"^Seat (\w+), available, ₹([\d,]+)")
 PATTERNS = {"FlixBus": re.compile(r"^\d[EF]$"),
             "IntrCity SmartBus": re.compile(r"^\d[UL][BC]$")}
@@ -63,12 +50,34 @@ def atomic_save(path, obj):
         name = out.name
     Path(name).replace(path)
 
+def active_services(catalog, now=None):
+    """Use the current catalog, never a separately maintained list."""
+    now = now or datetime.now(IST)
+    aliases = {"IntrCity": "IntrCity SmartBus"}
+    services = []
+    for row in catalog["rows"]:
+        departure = datetime.fromisoformat(row["day"] + "T" + row["departure"]).replace(tzinfo=IST)
+        if departure <= now or row.get("status") == "departed":
+            continue
+        op = aliases.get(row["operator"], row["operator"])
+        services.append((row["id"], row["day"], row["route"], op, row["departure"]))
+    return sorted(services, key=lambda x: (x[1], x[2], x[4]))
+
 def run(args):
     from selenium import webdriver
     from selenium.webdriver.common.by import By
     from selenium.webdriver.support.ui import WebDriverWait
     from selenium.webdriver.chrome.service import Service
     from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
+    rows, errors = [], []
+    payload = {"rows": rows, "errors": errors, "startedAt": utc_now()}
+    catalog = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
+    pending = [(service, 1) for service in active_services(catalog)]
+    if not pending:
+        payload["finishedAt"] = utc_now()
+        atomic_save(args.output, payload)
+        print("No future services; nothing to check.")
+        return 0
     options = webdriver.ChromeOptions()
     if not args.headed:
         options.add_argument("--headless=new")
@@ -77,10 +86,7 @@ def run(args):
     driver = webdriver.Chrome(service=Service(args.driver) if args.driver else Service(), options=options)
     driver.set_page_load_timeout(35)
     wait = WebDriverWait(driver, 25, ignored_exceptions=(StaleElementReferenceException,))
-    rows, errors = [], []
-    payload = {"rows": rows, "errors": errors, "startedAt": utc_now()}
     route = None
-    pending = [(service, 1) for service in sorted(SERVICES, key=lambda x: (x[1], x[2], x[4]))]
     try:
         while pending:
             service, attempt = pending.pop(0)
@@ -90,6 +96,8 @@ def run(args):
                 continue
             stage = "load listing"
             try:
+                if op not in PATTERNS:
+                    raise ValueError("No validated shared-berth parser for this operator")
                 key = (day, dest)
                 if route != key:
                     driver.get(f"https://tickets.paytm.com/bus/search/Lucknow/{dest}/{day}/1")
@@ -171,11 +179,19 @@ def self_test():
     assert a == {"price":1484, "count":2, "seats":["2F"]}, a
     assert parse_map("FlixBus", rows[-1:], ["/normal.svg"]) == {"price":None,"count":0,"seats":[]}
     assert parse_map("IntrCity SmartBus", [("Seat 4UB, available, ₹2,069", 'url("/normal.svg")')], ["/normal.svg"])["price"] == 2069
-    print("Parser tests passed (synthetic fixtures, not live seat maps).")
+    sample = {"rows": [
+        {"id":"past","day":"2026-12-07","departure":"22:00","route":"Delhi","operator":"FlixBus"},
+        {"id":"future","day":"2026-12-08","departure":"22:00","route":"Noida","operator":"IntrCity","status":"sold_out"},
+    ]}
+    assert active_services(sample, datetime(2026,12,8,1,tzinfo=IST)) == [
+        ("future","2026-12-08","Noida","IntrCity SmartBus","22:00")
+    ]
+    print("Parser and catalog tests passed (synthetic fixtures, not live seat maps).")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", default="bus_snapshot.json")
+    p.add_argument("--catalog", default="snapshot.json", help="Current service catalog")
     p.add_argument("--chrome", help="Chrome/Chromium executable path")
     p.add_argument("--driver", help="Matching ChromeDriver executable path")
     p.add_argument("--headed", action="store_true")
