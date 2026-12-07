@@ -124,7 +124,9 @@ def run(args):
                 result = parse_map(op, entries, assets)
                 rows.append(dict(id=sid, checkedAt=utc_now(), **result))
                 atomic_save(args.output, payload)
-                driver.find_element(By.XPATH, '//button[@aria-label="Close" or normalize-space(.)="Close"]').click()
+                print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
+                # Start the next service from a clean listing; closing the drawer is unnecessary.
+                route = None
             except Exception as exc:
                 errors.append({"id":sid,"error":type(exc).__name__ + ": " + str(exc).splitlines()[0][:250]})
                 route = None  # next service starts a new normal page navigation
