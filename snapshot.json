@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T00:37:58.506250Z",
+  "updatedAt": "2026-12-08T01:17:45.782001Z",
   "rows": [
     {
       "id": "i8a",
@@ -16,10 +16,10 @@
       "seats": [
         "6UC"
       ],
-      "checkedAt": "2026-12-08T00:37:48.676496Z",
+      "checkedAt": "2026-12-08T01:17:38.662239Z",
       "route": "Noida",
       "status": "available",
-      "lastAttemptAt": "2026-12-08T00:37:48.676496Z"
+      "lastAttemptAt": "2026-12-08T01:17:38.662239Z"
     },
     {
       "id": "i8b",
@@ -37,10 +37,10 @@
         "1LB",
         "1LC"
       ],
-      "checkedAt": "2026-12-08T00:37:58.015909Z",
+      "checkedAt": "2026-12-08T01:17:45.300566Z",
       "route": "Noida",
       "status": "available",
-      "lastAttemptAt": "2026-12-08T00:37:58.015909Z"
+      "lastAttemptAt": "2026-12-08T01:17:45.300566Z"
     },
     {
       "id": "f8a",
@@ -63,10 +63,10 @@
         "5F",
         "6F"
       ],
-      "checkedAt": "2026-12-08T00:37:26.456708Z",
+      "checkedAt": "2026-12-08T01:17:17.835176Z",
       "route": "Delhi",
       "status": "available",
-      "lastAttemptAt": "2026-12-08T00:37:26.456708Z"
+      "lastAttemptAt": "2026-12-08T01:17:17.835176Z"
     },
     {
       "id": "f8b",
@@ -83,10 +83,10 @@
       "seats": [
         "6F"
       ],
-      "checkedAt": "2026-12-08T00:37:38.159464Z",
+      "checkedAt": "2026-12-08T01:17:29.506171Z",
       "route": "Delhi",
       "status": "available",
-      "lastAttemptAt": "2026-12-08T00:37:38.159464Z"
+      "lastAttemptAt": "2026-12-08T01:17:29.506171Z"
     }
   ],
   "note": "4 verified Paytm seat maps saved; 0 failed checks. 4 future services; 7 departed archived. Unverified fares are retained as last known, not current.",
@@ -228,5 +228,5 @@
       "archivedAt": "2026-12-07T18:51:36.699915Z"
     }
   ],
-  "lastRunAt": "2026-12-08T00:37:58.150934Z"
+  "lastRunAt": "2026-12-08T01:17:45.426547Z"
 }
